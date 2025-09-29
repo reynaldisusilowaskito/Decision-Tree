@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Decision Tree - AI Rating Predictor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+   Added modern hero section with gradient background 
+  <div class="hero-section">
+    <div class="container">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <i class="fas fa-robot text-primary me-3"></i>
+              Netflix AI Rating Predictor
+            </h1>
+            <p class="hero-subtitle">
+              Harness the power of machine learning to predict Netflix content ratings with precision
+            </p>
+            <div class="accuracy-badge">
+              <i class="fas fa-chart-line me-2"></i>
+              Model Accuracy: <span class="fw-bold text-success">{{accuracy}}%</span>
+            </div>
+            <div class="hero-actions mt-4">
+              <a class="btn btn-primary btn-lg me-3" href="/predict">
+                <i class="fas fa-magic me-2"></i>Predict Rating
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="#data-section">
+                <i class="fas fa-chart-bar me-2"></i>View Data
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual">
+            <div class="floating-card">
+              <i class="fab fa-netflix netflix-icon"></i>
+              <div class="prediction-demo">
+                <div class="demo-item">
+                  <span class="demo-label">Type:</span>
+                  <span class="demo-value">Movie</span>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-label">Year:</span>
+                  <span class="demo-value">2023</span>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-label">Duration:</span>
+                  <span class="demo-value">120 min</span>
+                </div>
+                <div class="prediction-result">
+                  <i class="fas fa-star text-warning"></i>
+                  Predicted: <strong>PG-13</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   Added modern data section with cards 
+  <section id="data-section" class="data-section py-5">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-12 text-center">
+          <h2 class="section-title">
+            <i class="fas fa-database me-3"></i>Dataset Overview
+          </h2>
+          <p class="section-subtitle">Explore the Netflix dataset powering our AI model</p>
+        </div>
+      </div>
+
+       Added statistics cards 
+      <div class="row mb-5">
+        <div class="col-md-3 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-film"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number">8,807</h3>
+              <p class="stat-label">Total Titles</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-tv"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number">2,676</h3>
+              <p class="stat-label">TV Shows</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number">6,131</h3>
+              <p class="stat-label">Movies</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number">123</h3>
+              <p class="stat-label">Countries</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       Enhanced data table with modern styling 
+      <div class="data-table-container">
+        <h3 class="table-title">
+          <i class="fas fa-table me-2"></i>Sample Dataset
+        </h3>
+        <div class="table-wrapper">
+          {{ table|safe }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+   Added modern decision tree section 
+  <section class="tree-section py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center mb-5">
+          <h2 class="section-title">
+            <i class="fas fa-sitemap me-3"></i>Decision Tree Visualization
+          </h2>
+          <p class="section-subtitle">Visual representation of our machine learning model</p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="tree-container">
+            <img src="{{ url_for('static', filename=tree_img) }}" class="tree-image" alt="Decision Tree Visualization">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   Added modern footer 
+  <footer class="footer py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="footer-text mb-0">
+            <i class="fas fa-brain me-2"></i>
+            Powered by Machine Learning & Decision Trees
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="footer-links">
+            <a href="/predict" class="footer-link">
+              <i class="fas fa-magic me-1"></i>Predict
+            </a>
+            <a href="#data-section" class="footer-link">
+              <i class="fas fa-chart-bar me-1"></i>Data
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   Added smooth scrolling and animations 
+  <script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.stat-card, .data-table-container, .tree-container').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

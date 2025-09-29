@@ -1,0 +1,46 @@
+/* Background gradient & font */
+body {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f0f0f0;
+    min-height: 100vh;
+}
+
+/* Headings with shadow */
+h1, h3 {
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* Buttons with smooth scale on hover */
+.btn-animated {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-animated:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Card glass effect */
+.card {
+    background-color: rgba(255,255,255,0.1);
+    border: none;
+    backdrop-filter: blur(6px);
+}
+
+/* Table styling */
+.table thead {
+    background-color: rgba(0,0,0,0.3);
+}
+.table tbody tr:hover {
+    background-color: rgba(255,255,255,0.05);
+    transition: background 0.2s ease;
+}
+
+/* Prediction alert animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.alert-animated {
+    animation: fadeInUp 0.5s ease forwards;
+}
